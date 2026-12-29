@@ -22,7 +22,6 @@
     --chart: #ffcd1f;
     --left: #ffcd1f;
     --right: #eef0f3;
-    --one: #f6de89;
     --title: #1a1c21;
     --sheet: #fff;
     --rule: #e3e5ea;
@@ -46,7 +45,6 @@
         --chart: #23262e;
         --left: #40330f;
         --right: #23262e;
-        --one: #322d1f;
         --title: #ffcd1f;
         --sheet: #14161a;
         --rule: #2f343d;
@@ -556,10 +554,12 @@ main > section {
     }
 }
 
-/* Two halves with a zipper for a seam. cpu.js closes it while the page scrolls, then .one covers both halves. */
+/* Two halves with a zipper for a seam. cpu.js closes it while the page scrolls, down into the picture of the exercises.
+   Both colours end behind that picture. */
 .both {
     position: relative;
     isolation: isolate;
+    overflow-x: clip;
     background: linear-gradient(90deg, var(--left) 50%, var(--right) 50%);
 }
 .zip {
@@ -582,11 +582,6 @@ main > section {
 .zip :nth-child(4) {
     fill: var(--button);
     fill-rule: evenodd;
-}
-.one {
-    position: absolute;
-    inset: 0;
-    background: var(--one);
 }
 .spread {
     display: grid;
@@ -615,40 +610,56 @@ main > section {
 }
 
 .merge {
-    position: relative;
-    padding: 72px 0 64px;
-}
-.zips .merge {
-    position: static;
+    --wide: min(900px, 100vw - 2 * var(--side));
+    --half-high: calc(var(--wide) * 0.34);
+    padding-bottom: 64px;
+    scroll-margin-top: 48px;
 }
 .merge > .wrap {
     position: relative;
     z-index: 1;
 }
+.head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 96px;
+    padding-inline: max(var(--side), (100vw - 1180px) / 2);
+}
+.head > * {
+    margin: 0;
+}
 .merge h2 {
     font-size: 46px;
     font-weight: 800;
     letter-spacing: -0.025em;
-    text-align: center;
-}
-.merge h2 + p {
-    margin-inline: auto;
-    text-align: center;
-    max-width: 30em;
 }
 .merge .larger {
+    position: relative;
+    z-index: 1;
     display: block;
-    max-width: 900px;
-    margin: 30px auto 20px;
+    width: var(--wide);
+    margin: 36px auto 40px;
     outline: 1px solid var(--soft);
 }
 .merge .larger:focus-visible {
     outline: 3px solid var(--link);
 }
 .halves {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 96px;
+}
+/* The page goes on from the middle of the picture */
+.halves::before {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-40px - var(--half-high)) calc(50% - 50vw) -64px;
+    background: var(--page);
+    content: '';
 }
 .halves ul {
     columns: 2;
@@ -787,13 +798,17 @@ footer ul {
     #teachers {
         background: var(--right);
     }
-    .merge {
-        padding: 52px 0;
+    .head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding-block: 52px 32px;
+        background: var(--page);
     }
-    .zips .merge {
-        position: relative;
-        padding-top: 320px;
-        scroll-margin-top: -270px;
+    .merge .larger {
+        margin-top: 0;
+    }
+    .zips .merge .larger {
+        margin-top: 200px;
     }
     .halves {
         grid-template-columns: minmax(0, 1fr);
@@ -967,8 +982,8 @@ footer ul {
     .zip {
         display: none;
     }
-    .zips .merge {
-        padding-top: 52px;
+    .zips .merge .larger {
+        margin-top: 36px;
     }
     pre {
         white-space: pre-wrap;

@@ -147,12 +147,13 @@ if (typeof document === 'undefined') {
     machine();
     if (!still) zipper();
 
-    // The seam between students and teachers closes while the page scrolls, then their two colours become one.
+    // The seam between students and teachers closes while the page scrolls. The slider ends behind the picture below.
     function zipper() {
         document.documentElement.classList.add('zips');
         const both = document.querySelector('.both'),
             spread = document.querySelector('.spread'),
-            one = document.querySelector('.one');
+            head = document.querySelector('.head'),
+            end = document.querySelector('.merge .larger');
         const svg = document.querySelector('.zip'),
             [gap, left, right, pull] = svg.children;
         const narrow = matchMedia('(max-width: 1000px)'),
@@ -166,7 +167,7 @@ if (typeof document === 'undefined') {
             frame = 0,
             before = 0;
 
-        function draw([closed, merged]) {
+        function draw(closed) {
             // Beside the columns there is room for 30 px on each side; a narrow page has a strip of its own.
             const slider = 16 + closed * (height - 62),
                 wide = narrow.matches ? 46 : 30,
@@ -175,7 +176,7 @@ if (typeof document === 'undefined') {
                 r = [];
             for (let y = 0, side = 1; y < height; y += PITCH / 2, side = -side) {
                 for (const at of [y + 1.5, Math.min(height, y + PITCH / 2 - 1.5)]) {
-                    const open = wide * soft((at - slider) / reach) * soft((height - at) / reach);
+                    const open = wide * soft((at - slider) / reach);
                     l.push(`${(MIDDLE - open + side * TOOTH).toFixed(1)} ${at}`);
                     r.push(`${(MIDDLE + open + side * TOOTH).toFixed(1)} ${at}`);
                 }
@@ -184,7 +185,6 @@ if (typeof document === 'undefined') {
             left.setAttribute('d', `M0 0H${MIDDLE}L${l.join('L')}L${MIDDLE} ${height}H0Z`);
             right.setAttribute('d', `M120 0H${MIDDLE}L${r.join('L')}L${MIDDLE} ${height}H120Z`);
             pull.setAttribute('transform', `translate(${MIDDLE} ${slider.toFixed(1)})`);
-            one.style.opacity = merged.toFixed(3);
         }
 
         // Starts when the seam is low in the window. Ends when all of it is well in view and the two halves have been seen.
@@ -192,17 +192,17 @@ if (typeof document === 'undefined') {
             const top = svg.getBoundingClientRect().top,
                 passed = 0.75 * innerHeight - top;
             const left = Math.max(top + height - 0.6 * innerHeight, spread.getBoundingClientRect().top + 40);
-            return [clamp(passed / (passed + left)), clamp(0.15 - left / (0.3 * innerHeight))];
+            return clamp(passed / (passed + left));
         }
 
         // Follows the scroll with a little delay, so that a mouse wheel does not make it jump.
         function follow(time) {
             const goal = aim(),
-                pace = now ? 1 - Math.exp(-Math.max(0, time - before) / 90) : 1;
+                pace = now != null ? 1 - Math.exp(-Math.max(0, time - before) / 90) : 1;
             before = time;
-            now = goal.map((to, i) => (!now || Math.abs(to - now[i]) < 0.001 ? to : now[i] + (to - now[i]) * pace));
+            now = now == null || Math.abs(goal - now) < 0.001 ? goal : now + (goal - now) * pace;
             draw(now);
-            frame = now.some((n, i) => n !== goal[i]) ? requestAnimationFrame(follow) : 0;
+            frame = now === goal ? 0 : requestAnimationFrame(follow);
         }
         const wake = () => {
             if (!frame) {
@@ -211,7 +211,10 @@ if (typeof document === 'undefined') {
             }
         };
         new ResizeObserver(() => {
-            height = narrow.matches ? 280 : spread.offsetHeight;
+            const at = (part) => part.getBoundingClientRect(),
+                top = narrow.matches ? at(head).bottom - at(both).top : 0;
+            height = Math.round(at(end).top - at(both).top - top) + 80;
+            svg.style.top = `${top}px`;
             svg.style.height = `${height}px`;
             now = null;
             wake();
