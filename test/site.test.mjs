@@ -115,9 +115,16 @@ test('each page has a full preview for Discord and other chat apps', () =>
                 'og:image:width or height is wrong'
             );
         } else need(file !== 'index.html', 'the picture of the start page is no GIF');
-        need(bytes.length < 5 * 1024 * 1024, `the picture has ${(bytes.length / 1048576).toFixed(1)} MB, more than 5`);
+        need(bytes.length < 8 * 1024 * 1024, `the picture has ${(bytes.length / 1048576).toFixed(1)} MB, more than 8`);
         return list;
     }));
+
+test('apps that show a still picture have a small one', () => {
+    // The web server gives share.jpg to WhatsApp and others in place of share.gif: WhatsApp takes no more than 600 KB
+    const gif = new URL(meta(read('index.html'), 'og:image')).pathname;
+    const still = readFileSync(join(ROOT, gif.replace(/\.gif$/, '.jpg')));
+    assert.ok(still.length < 300 * 1024, `the still picture has ${still.length >> 10} KB`);
+});
 
 test('the oEmbed file names the author', () => {
     const card = JSON.parse(read('oembed.json'));
