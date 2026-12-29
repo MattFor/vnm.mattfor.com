@@ -309,7 +309,10 @@ number  DAT</pre>
                     <div class="blend"></div>
                     <div class="head">
                         <h2>Exercises</h2>
-                        <p>The simulator comes with 21 of them, from printing a number to sorting three. Teachers can write more.</p>
+                        <p>
+                            21 of them, from printing a number to sorting three. Teachers can
+                            <a href="https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/exercises.md">write more</a>.
+                        </p>
                     </div>
                     <div class="wrap">
                         <a class="larger" href="img/exercises-moves-light.webp"
@@ -327,35 +330,8 @@ number  DAT</pre>
                         ></a>
                         <div class="halves">
                             <div>
-                                <h3>Solving one</h3>
-                                <p>
-                                    Pick an exercise, write the program and press Check. It tries the program with several inputs and shows what came out next to what should have. The program in the
-                                    recording subtracts by mistake. With ADD in place of SUB, all three cases are right.
-                                </p>
-                                <h3>The list</h3>
-                                <ul>
-                                    <li>Echo</li>
-                                    <li>Add two numbers</li>
-                                    <li>Subtract</li>
-                                    <li>Count down</li>
-                                    <li>Count up</li>
-                                    <li>Larger of two numbers</li>
-                                    <li>Sum of a list</li>
-                                    <li>Multiply</li>
-                                    <li>Divide with a remainder</li>
-                                    <li>Even or odd</li>
-                                    <li>Sum from 1 to n</li>
-                                    <li>Largest of a list</li>
-                                    <li>Powers of two</li>
-                                    <li>Fibonacci numbers</li>
-                                    <li>Greatest common divisor</li>
-                                    <li>Sort three numbers</li>
-                                </ul>
-                                <p>The other five are made for the cells of Johnny, Bonsai, MARIE and SAP-1.</p>
-                            </div>
-                            <div>
                                 <h3>Writing one</h3>
-                                <p>An exercise is a small JSON file. Students open it in the simulator and can check their own work before they hand it in.</p>
+
                                 <pre>
 {
   "title": "Average",
@@ -366,14 +342,14 @@ number  DAT</pre>
     { "input": [3, 4], "output": [3] }
   ]
 }</pre>
+                            </div>
+                            <div>
                                 <h3>Marking a class</h3>
-                                <p>The <a href="#desktop">desktop version</a> marks a whole folder with one command.</p>
                                 <pre class="out"><span><b>von-neumann-machine-simulator check homework.json handed-in/*.asm --exercise Average</b></span>
 <span>ok    handed-in/anna.asm: all 2 cases</span>
 <span>FAIL  handed-in/ben.asm: 0 of 2 cases. Given 4, 10: printed 14 instead of 7</span>
 <span>FAIL  handed-in/eve.asm: line 14: unknown label won</span>
 <span>Average: 1 of 3 right</span></pre>
-                                <p><a href="https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/exercises.md">Full guide to writing and marking exercises</a></p>
                             </div>
                         </div>
                     </div>
@@ -474,7 +450,7 @@ number  DAT</pre>
 
             <section class="wrap desktop" id="desktop">
                 <h2>Desktop version</h2>
-                <p>The same simulator as a program of its own. It works offline and marks the homework of a whole class with one command.</p>
+
                 <ul class="gets" id="gets">
                     <li>
                         <a href="https://github.com/MattFor/von-neumann-machine-simulator/releases/latest/download/von-neumann-machine-simulator-windows-x86_64.zip"
@@ -492,17 +468,20 @@ number  DAT</pre>
                         ></a>
                     </li>
                 </ul>
-                <div class="more">
-                    <a href="https://github.com/MattFor/von-neumann-machine-simulator/releases/latest/download/von-neumann-machine-simulator-linux-aarch64.tar.gz">Linux on ARM</a>
-                    <a href="https://github.com/MattFor/von-neumann-machine-simulator/releases/latest">All files and checksums</a>
-                    <details>
-                        <summary>Build from source</summary>
-                        <p>With <a href="https://rustup.rs">Rust</a>:</p>
-                        <pre>
-git clone https://github.com/MattFor/von-neumann-machine-simulator
-cd von-neumann-machine-simulator
-cargo install --path . --locked</pre>
-                    </details>
+                <div class="gets more">
+                    <a href="https://github.com/MattFor/von-neumann-machine-simulator/releases/latest/download/von-neumann-machine-simulator-linux-aarch64.tar.gz">Linux on ARM<i></i></a>
+                    <a class="page" href="https://github.com/MattFor/von-neumann-machine-simulator/releases/latest">All files and checksums<i></i></a>
+                    <button type="button" aria-expanded="true" aria-controls="source">Build from source<i></i></button>
+                </div>
+                <div class="source" id="source">
+                    <div>
+                        <ol>
+                            <li><code>git clone https://github.com/MattFor/von-neumann-machine-simulator</code></li>
+                            <li><code>cd von-neumann-machine-simulator</code></li>
+                            <li><code>cargo install --path . --locked</code></li>
+                        </ol>
+                        <p>Needs <a href="https://rustup.rs">Rust</a></p>
+                    </div>
                 </div>
             </section>
         </main>

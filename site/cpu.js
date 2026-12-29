@@ -150,6 +150,15 @@ if (typeof document === 'undefined') {
         : [/^win/i, /^mac/i, /^linux/i].findIndex((name) => name.test(system));
     $('gets').children[own]?.firstElementChild.classList.add('own');
 
+    // The steps of the build open under their button
+    const source = $('source'),
+        build = document.querySelector('.more button');
+    build.onclick = () => {
+        build.setAttribute('aria-expanded', source.inert);
+        source.inert = !source.inert;
+    };
+    build.click();
+
     picture();
     machine();
     if (!still) zipper();

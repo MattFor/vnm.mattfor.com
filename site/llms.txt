@@ -6,7 +6,7 @@ Von Neumann Machine Simulator runs assembly programs for Little Man Computer, MA
 
 ## Pages
 
-- [Home](https://vnm.mattfor.com/): Overview, interactive Little Man Computer diagram, machine comparison table, exercise format and desktop install instructions.
+- [Home](https://vnm.mattfor.com/): Overview, interactive Little Man Computer diagram, machine comparison table, exercise format and desktop downloads.
 - [Simulator](https://vnm.mattfor.com/run/): Full simulator in the browser with all seven machines and 21 built-in exercises.
 
 ## Documentation
