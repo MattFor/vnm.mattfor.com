@@ -1,0 +1,29 @@
+# Von Neumann Machine Simulator
+
+> Free browser and desktop simulator of accumulator computers for computer science classes, with seven machines and 21 exercises.
+
+Von Neumann Machine Simulator runs assembly programs for Little Man Computer, MARIE, Johnny, Bonsai, CARDIAC, SAP-1 and a 16-bit hex Standard machine. It shows memory, registers, the control unit, address and data buses and a console. Execution supports instruction steps, micro steps, up to 4096 steps of undo, breakpoints and an instruction trace. It opens MARIE `.mas` files and Johnny `.ram` and `.mc` files directly. It is free, needs no account and is released under the MIT licence by MattFor and Krisuniooo.
+
+## Pages
+
+- [Home](https://vnm.mattfor.com/): Overview, interactive Little Man Computer diagram, machine comparison table, exercise format and desktop install instructions.
+- [Simulator](https://vnm.mattfor.com/run/): Full simulator in the browser with all seven machines and 21 built-in exercises.
+
+## Documentation
+
+- [The window](https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/window.md): Tabs, controls, breakpoints, trace and views.
+- [Machines and instructions](https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/machines.md): Instruction sets, word formats and custom machines.
+- [Exercises](https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/exercises.md): Built-in tasks, JSON exercise format and marking classes.
+- [Program files](https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/program-files.md): JSON, `.asm`, MARIE `.mas` and Johnny `.ram` and `.mc` formats.
+- [Command line](https://github.com/MattFor/von-neumann-machine-simulator/blob/master/docs/command-line.md): Running, checking and converting programs without the window.
+
+## Downloads
+
+- [GitHub Releases](https://github.com/MattFor/von-neumann-machine-simulator/releases/latest): Prebuilt desktop archives for Linux (x86_64 and aarch64), Windows (x86_64) and macOS (universal).
+
+## Source
+
+- [Simulator on GitHub](https://github.com/MattFor/von-neumann-machine-simulator): Rust source code, tests, exercises and documentation.
+- [Simulator on Codeberg](https://codeberg.org/MattFor/von-neumann-machine-simulator): Mirror of the simulator repository.
+- [Issue tracker](https://github.com/MattFor/von-neumann-machine-simulator/issues): Bug reports and feature suggestions.
+- [Website on GitHub](https://github.com/MattFor/vnm.mattfor.com): Source of this site.
