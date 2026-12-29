@@ -7,13 +7,13 @@ import { test } from 'node:test';
 const HOST = 'vnm.mattfor.com';
 const ROOT = join(import.meta.dirname, '..', 'site');
 // Paths that another build puts on the server
-const ELSEWHERE = ['/run/'];
+const ELSEWHERE = ['/run'];
 
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 const files = readdirSync(ROOT, { recursive: true }).filter((file) => statSync(join(ROOT, file)).isFile());
 const html = files.filter((file) => file.endsWith('.html') && !/^google\w+\.html$/.test(file));
 const pages = html.filter((file) => file !== '404.html' && !/http-equiv="refresh"/i.test(read(file)));
-const urlOf = (file) => `https://${HOST}/${file.replace(/(^|\/)index\.html$/, '$1')}`;
+const urlOf = (file) => `https://${HOST}/${file.replace(/(?:^|\/)index\.html$/, '')}`;
 const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
 const plain = (text) => text.replaceAll('&amp;', '&');
 const meta = (text, name) =>
@@ -190,3 +190,29 @@ test('the usual files of a site are there', () =>
         ['favicon.ico', '404.html', 'google51cd551df52b5546.html'].filter((file) => !files.includes(file)),
         []
     ));
+
+test('no public address ends with .html or a trailing slash', () => {
+    const dirty = (pathname) => pathname.endsWith('.html') || (pathname.length > 1 && pathname.endsWith('/'));
+    faults((text, file) => {
+        const bad = [];
+        const canonical = text.match(/<link\s[^>]*rel="canonical"[^>]*\shref="([^"]+)"/)?.[1];
+        if (canonical && dirty(new URL(canonical).pathname)) bad.push(`canonical is not clean: ${canonical}`);
+        for (const link of all(text, /\shref="([^"]+)"/g)) {
+            if (link.startsWith('#')) continue;
+            const url = new URL(plain(link), urlOf(file));
+            if (url.host === HOST && dirty(url.pathname)) bad.push(`link is not clean: ${url.pathname}`);
+        }
+        return bad;
+    });
+    assert.deepEqual(
+        all(read('sitemap.xml'), /<loc>([^<]+)<\/loc>/g).filter((url) => dirty(new URL(url).pathname)),
+        []
+    );
+    assert.deepEqual(
+        all(read('llms.txt'), /\]\((https:\/\/[^)]+)\)/g).filter((url) => {
+            const parsed = new URL(url);
+            return parsed.host === HOST && dirty(parsed.pathname);
+        }),
+        []
+    );
+});
