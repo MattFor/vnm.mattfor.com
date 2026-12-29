@@ -113,6 +113,14 @@ if (typeof document === 'undefined') {
         document.head.append(Object.assign(document.createElement('meta'), { name: 'darkreader-lock' }));
     }
 
+    // Chat apps paint the bar beside a link in the yellow of the page. The browser gets the colour of the theme.
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const paint = () => {
+        document.querySelector('meta[name="theme-color"]').content = dark.matches ? '#23262e' : '#ffcd1f';
+    };
+    dark.addEventListener('change', paint);
+    paint();
+
     // Marks a part the first time it comes into view.
     const seen = new IntersectionObserver(
         (entries) => {
