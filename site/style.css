@@ -224,7 +224,8 @@ nav a {
     font-weight: 800;
     letter-spacing: -0.015em;
 }
-.open i {
+.open i,
+.gets i {
     flex: none;
     width: 34px;
     height: 30px;
@@ -554,8 +555,8 @@ main > section {
     }
 }
 
-/* Two halves with a zipper for a seam. cpu.js closes it while the page scrolls, down into the picture of the exercises.
-   Both colours end behind that picture. */
+/* Two halves with a zipper for a seam. cpu.js closes it while the page scrolls. Behind the slider, .blend covers the
+   closed seam, and one colour runs into the other. Without the script, the blend covers all. */
 .both {
     position: relative;
     isolation: isolate;
@@ -582,6 +583,20 @@ main > section {
 .zip :nth-child(4) {
     fill: var(--button);
     fill-rule: evenodd;
+}
+.blend {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+}
+.blend::before {
+    position: absolute;
+    inset: 0 0 -400px;
+    background: linear-gradient(90deg, var(--left) 10%, var(--right) 90%);
+    background: linear-gradient(90deg in oklab, var(--left) 10%, var(--right) 90%);
+    mask-image: linear-gradient(#000 calc(100% - 400px), #0000);
+    transform: translateY(var(--front, 0));
+    content: '';
 }
 .spread {
     display: grid;
@@ -610,9 +625,7 @@ main > section {
 }
 
 .merge {
-    --wide: min(900px, 100vw - 2 * var(--side));
-    --half-high: calc(var(--wide) * 0.34);
-    padding-bottom: 64px;
+    padding-bottom: 72px;
     scroll-margin-top: 48px;
 }
 .merge > .wrap {
@@ -637,29 +650,18 @@ main > section {
     letter-spacing: -0.025em;
 }
 .merge .larger {
-    position: relative;
-    z-index: 1;
     display: block;
-    width: var(--wide);
-    margin: 36px auto 40px;
+    max-width: 1000px;
+    margin: 36px auto 48px;
     outline: 1px solid var(--soft);
 }
 .merge .larger:focus-visible {
     outline: 3px solid var(--link);
 }
 .halves {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 96px;
-}
-/* The page goes on from the middle of the picture */
-.halves::before {
-    position: absolute;
-    z-index: -1;
-    inset: calc(-40px - var(--half-high)) calc(50% - 50vw) -64px;
-    background: var(--page);
-    content: '';
 }
 .halves ul {
     columns: 2;
@@ -753,9 +755,67 @@ main > .inside {
 }
 main > .desktop {
     display: grid;
-    grid-template-columns: 5fr 9fr;
-    gap: 12px 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px 96px;
     padding-top: 0;
+}
+.desktop > :is(h2, p) {
+    margin: 0;
+}
+.gets {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.gets a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 24px 26px;
+    background: var(--half);
+    color: var(--ink);
+    font-size: 17px;
+    text-decoration: none;
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+.gets b {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+.gets span {
+    grid-row: 2;
+}
+.gets i {
+    grid-area: 1 / 2 / 3 / 3;
+    transform: rotate(90deg);
+}
+.gets .own {
+    background: var(--button);
+    color: var(--button-ink);
+}
+.gets a:hover {
+    background: var(--data);
+    color: #fff;
+}
+.gets a:hover i {
+    transform: translateY(6px) rotate(90deg);
+}
+.more {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 6px 32px;
+}
+.more details {
+    flex: 1 0 100%;
 }
 .desktop pre {
     background: var(--half);
@@ -792,23 +852,21 @@ footer ul {
     .spread section:last-child {
         padding: 52px var(--side);
     }
-    #students {
-        background: var(--left);
-    }
-    #teachers {
+    /* One column: the first colour runs into the second */
+    .both {
         background: var(--right);
+    }
+    #students {
+        background: linear-gradient(var(--left) calc(100% - 260px), var(--right));
+        background: linear-gradient(in oklab, var(--left) calc(100% - 260px), var(--right));
+    }
+    .zip,
+    .blend {
+        display: none;
     }
     .head {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
-        padding-block: 52px 32px;
-        background: var(--page);
-    }
-    .merge .larger {
-        margin-top: 0;
-    }
-    .zips .merge .larger {
-        margin-top: 200px;
     }
     .halves {
         grid-template-columns: minmax(0, 1fr);
@@ -970,7 +1028,8 @@ footer ul {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
     }
-    .key {
+    .key,
+    .gets {
         grid-template-columns: 1fr;
     }
 }
@@ -981,9 +1040,6 @@ footer ul {
     }
     .zip {
         display: none;
-    }
-    .zips .merge .larger {
-        margin-top: 36px;
     }
     pre {
         white-space: pre-wrap;

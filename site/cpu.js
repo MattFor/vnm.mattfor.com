@@ -143,40 +143,46 @@ if (typeof document === 'undefined') {
             link.href = link.querySelector('img').currentSrc;
         };
 
+    // The file for the system of the visitor stands out.
+    const system = navigator.userAgentData?.platform ?? navigator.platform;
+    const own = /android/i.test(navigator.userAgent)
+        ? -1
+        : [/^win/i, /^mac/i, /^linux/i].findIndex((name) => name.test(system));
+    $('gets').children[own]?.firstElementChild.classList.add('own');
+
     picture();
     machine();
     if (!still) zipper();
 
-    // The seam between students and teachers closes while the page scrolls. The slider ends behind the picture below.
+    // The seam between students and teachers closes while the page scrolls. The slider ends behind the picture below, and
+    // the two colours run into each other above it.
     function zipper() {
-        document.documentElement.classList.add('zips');
         const both = document.querySelector('.both'),
-            spread = document.querySelector('.spread'),
-            head = document.querySelector('.head'),
-            end = document.querySelector('.merge .larger');
-        const svg = document.querySelector('.zip'),
+            end = document.querySelector('.merge .larger'),
+            svg = document.querySelector('.zip'),
+            blend = document.querySelector('.blend'),
             [gap, left, right, pull] = svg.children;
-        const narrow = matchMedia('(max-width: 1000px)'),
-            MIDDLE = 60,
+        const MIDDLE = 60,
             TOOTH = 6,
-            PITCH = 18;
+            PITCH = 18,
+            WIDE = 30,
+            REACH = 240,
+            FADE = 400;
         const clamp = (n) => Math.min(1, Math.max(0, n)),
             soft = (n) => clamp(n) ** 2 * (3 - 2 * clamp(n));
         let height = 0,
+            hidden = 0,
+            whole = 0,
             now = null,
             frame = 0,
             before = 0;
 
-        function draw(closed) {
-            // Beside the columns there is room for 30 px on each side; a narrow page has a strip of its own.
-            const slider = 16 + closed * (height - 62),
-                wide = narrow.matches ? 46 : 30,
-                reach = Math.min(240, height * 0.45);
+        function draw(slider) {
             const l = [],
                 r = [];
             for (let y = 0, side = 1; y < height; y += PITCH / 2, side = -side) {
                 for (const at of [y + 1.5, Math.min(height, y + PITCH / 2 - 1.5)]) {
-                    const open = wide * soft((at - slider) / reach);
+                    const open = WIDE * soft((at - slider) / REACH);
                     l.push(`${(MIDDLE - open + side * TOOTH).toFixed(1)} ${at}`);
                     r.push(`${(MIDDLE + open + side * TOOTH).toFixed(1)} ${at}`);
                 }
@@ -185,22 +191,20 @@ if (typeof document === 'undefined') {
             left.setAttribute('d', `M0 0H${MIDDLE}L${l.join('L')}L${MIDDLE} ${height}H0Z`);
             right.setAttribute('d', `M120 0H${MIDDLE}L${r.join('L')}L${MIDDLE} ${height}H120Z`);
             pull.setAttribute('transform', `translate(${MIDDLE} ${slider.toFixed(1)})`);
+            // Behind the picture the blend runs ahead, down to the end of the section
+            const front = slider - 24 + (whole + FADE - height + 90) * soft((slider - hidden) / (height - 60 - hidden));
+            blend.style.setProperty('--front', `${(front - whole - FADE).toFixed(1)}px`);
         }
 
-        // Starts when the seam is low in the window. Ends when all of it is well in view and the two halves have been seen.
-        function aim() {
-            const top = svg.getBoundingClientRect().top,
-                passed = 0.75 * innerHeight - top;
-            const left = Math.max(top + height - 0.6 * innerHeight, spread.getBoundingClientRect().top + 40);
-            return clamp(passed / (passed + left));
-        }
+        // The slider stays at one height of the window, and the page moves past it.
+        const aim = () => Math.min(height - 60, Math.max(16, 0.62 * innerHeight - both.getBoundingClientRect().top));
 
         // Follows the scroll with a little delay, so that a mouse wheel does not make it jump.
         function follow(time) {
             const goal = aim(),
                 pace = now != null ? 1 - Math.exp(-Math.max(0, time - before) / 90) : 1;
             before = time;
-            now = now == null || Math.abs(goal - now) < 0.001 ? goal : now + (goal - now) * pace;
+            now = now == null || Math.abs(goal - now) < 0.5 ? goal : now + (goal - now) * pace;
             draw(now);
             frame = now === goal ? 0 : requestAnimationFrame(follow);
         }
@@ -212,9 +216,10 @@ if (typeof document === 'undefined') {
         };
         new ResizeObserver(() => {
             const at = (part) => part.getBoundingClientRect(),
-                top = narrow.matches ? at(head).bottom - at(both).top : 0;
-            height = Math.round(at(end).top - at(both).top - top) + 80;
-            svg.style.top = `${top}px`;
+                top = at(both).top;
+            hidden = at(end).top - top;
+            height = Math.round(at(end).bottom - top) - 20;
+            whole = at(both).height;
             svg.style.height = `${height}px`;
             now = null;
             wake();
