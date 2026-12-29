@@ -5,7 +5,7 @@
 
 The website of the Von Neumann Machine Simulator, a free simulator of simple computers for computer science classes.
 
-![Four views of vnm.mattfor.com: the interactive Little Man Computer diagram in light mode, the students and teachers sections in dark mode, the exercises overview in dark mode and the machines table in light mode](docs/images/showcase.png)
+![Four views of vnm.mattfor.com in the dark theme: the Little Man Computer adds two numbers step by step, the students and teachers sections, the exercises, and the table of machines](docs/images/showcase.gif)
 
 ## Features
 
@@ -31,6 +31,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d site   # view at http://127.0.0.
 node --test test/site.test.mjs                         # check links, metadata and site files
 node site/cpu.js                                       # run the Little Man Computer self-check
 ```
+
+The link preview `site/img/share.gif` is a recording of `share/index.html`.
 
 The `/run/` path is compiled from the [simulator repository](https://github.com/MattFor/von-neumann-machine-simulator), so it returns 404 when served locally.
 

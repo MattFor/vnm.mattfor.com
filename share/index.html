@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- The link preview site/img/share.gif is a recording of this page in the dark theme: the machine of the start page. -->
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Link preview</title>
+    <meta name="theme-color" content="#ffcd1f" />
+    <base href="../site/" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+        }
+        main,
+        footer,
+        nav,
+        .intro,
+        .keys {
+            display: none !important;
+        }
+        .chart {
+            height: 630px;
+            padding: 0;
+        }
+        .wrap {
+            width: auto;
+            max-width: none;
+            margin: 0;
+            padding: 8px 40px 0;
+        }
+        h1 {
+            margin: 0 0 4px;
+            font-size: 66px;
+            line-height: 1.1;
+        }
+        .chart h2 {
+            margin: 0;
+        }
+        #said {
+            margin: 4px 0 12px;
+        }
+    </style>
+    <body></body>
+    <script type="module">
+        // Timers and transitions follow the clock of the recording, a little faster than on the page
+        const SPEED = 1.75;
+        const POSTER = 2200;
+        let now = 0;
+        let last = 0;
+        const timers = new Map();
+        window.setTimeout = (call, wait = 0) => (timers.set(++last, { call, at: now + wait }), last);
+        window.clearTimeout = (id) => timers.delete(id);
+
+        const page = new DOMParser().parseFromString(await (await fetch('index.html')).text(), 'text/html');
+        for (const part of page.querySelectorAll('script, img')) part.remove();
+        document.body.replaceChildren(...page.body.children);
+        document.body.className = page.body.className;
+        const script = Object.assign(document.createElement('script'), { src: 'cpu.js' });
+        document.body.append(script);
+        await new Promise((done) => (script.onload = done));
+
+        // The first picture is the machine at its end, with the sum in the output
+        const press = (id) => document.getElementById(id).click();
+        while (!document.getElementById('step').disabled) press('step');
+        let running = false;
+        const starts = new WeakMap();
+        window.seek = async (ms) => {
+            now = ms * SPEED;
+            if (!running && ms >= POSTER) {
+                running = true;
+                press('reset');
+                press('run');
+            }
+            for (const [id, { call, at }] of timers) {
+                if (at > now) continue;
+                timers.delete(id);
+                call();
+            }
+            for (const move of document.getAnimations()) {
+                if (!starts.has(move)) starts.set(move, ms < POSTER ? -Infinity : now);
+                const passed = now - starts.get(move);
+                if (passed < move.effect.getComputedTiming().endTime) {
+                    move.pause();
+                    move.currentTime = passed;
+                } else move.finish();
+            }
+        };
+    </script>
+</html>
