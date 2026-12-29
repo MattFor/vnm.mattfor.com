@@ -5,7 +5,7 @@
 
 The website of the Von Neumann Machine Simulator, a free simulator of simple computers for computer science classes.
 
-![Four views of vnm.mattfor.com in the dark theme: the Little Man Computer adds two numbers step by step, the students and teachers sections, the exercises, and the table of machines](docs/images/showcase.gif)
+![Four views of vnm.mattfor.com in the dark theme: the Little Man Computer adds two numbers step by step, the students and teachers sections, an exercise gets checked, fixed and solved, and the table of machines](docs/images/showcase.gif)
 
 ## Features
 
