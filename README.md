@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/MattFor/vnm.mattfor.com/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MattFor/vnm.mattfor.com/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![|](https://img.shields.io/badge/-6e7681?style=flat)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/T2yNra8A9x)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/mattfor)
 
 The website of the Von Neumann Machine Simulator, a free simulator of simple computers for computer science classes.
 
